@@ -78,6 +78,11 @@ The default answer is the lead, which runs most of the others when its steps nee
 | Prove a property tests can't reach, such as a race, retry, state machine, or parser | [`/keel:create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Bring formal verification back in line after the code it covers changed | [`/keel:maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
 | Vet a performance number before reporting or acting on it | [`/keel:benchmark-checklist`](../benchmark-checklist/SKILL.md) |
+| Stress-test a plan, decision, or idea by being grilled on it | [`/keel:grilling`](../grilling/SKILL.md) |
+| Pin down a project's terms, or record a design decision | [`/keel:domain-modeling`](../domain-modeling/SKILL.md) |
+| Write the one-page spec for a Feature or Initiative and attach it in Linear | [`/keel:to-spec`](../to-spec/SKILL.md) |
+| Break a spec into day-sized, one-PR Linear tickets | [`/keel:to-tickets`](../to-tickets/SKILL.md) |
+| Plan an Initiative too big for one session as a chart of open decisions | [`/keel:wayfinder`](../wayfinder/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/keel:figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/keel:show-me-your-work`](../show-me-your-work/SKILL.md) |
 | Pick a model for each role | [`/keel:setup`](../setup/SKILL.md) |
@@ -115,10 +120,11 @@ Playbooks are step lists inside the lead, not skills, so they have no slash comm
 - "pause safely" runs Pause safely.
 - "full autopilot on this queue" runs Autopilot-full. "stack them, don't ship" runs Autopilot-stack.
 - "run the eval playbook" runs Eval.
+- "plan this overnight" runs Evening session, whatever the hour. Night plan and Day build are the other two parts of the [daily cycle](../../docs/guide/11-daily-cycle.md).
 
 The Playbooks section of [`lead`](../lead/SKILL.md) lists every playbook and when it applies. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
 
-keel has no planning skill. Claude Code's plan mode works alongside it. For work that spans phases or stacked PRs, asking the lead for a plan runs the [Multi-phase plan playbook](../lead/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/keel:architect` settles it in code first.
+For objectives that need a plan before anyone builds, the [daily cycle](../../docs/guide/11-daily-cycle.md) plans overnight with `to-spec`, `to-tickets` and `wayfinder`, and builds by day. Claude Code's plan mode works alongside keel. Outside the cycle, for work that spans phases or stacked PRs, asking the lead for a plan runs the [Multi-phase plan playbook](../lead/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/keel:architect` settles it in code first.
 
 Principles are one-rule skills that the lead reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." Typing `/keel:principle-<name>` still loads one on demand. [Guide page 8](../../docs/guide/08-principles.md) lists them.
 
