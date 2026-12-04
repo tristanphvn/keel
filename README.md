@@ -12,7 +12,7 @@ keel is an engineering loop for [Claude Code](https://code.claude.com) and Codex
 - **ponytail** ([Claude agent](./agents/ponytail.md)) owns one slice or pull request end to end: build, test, prove it on the real artifact, commit. In Codex, the lead gives that brief to a worker. A ponytail owner merges only under autopilot or when its brief says to land it.
 - **critic** ([Claude agent](./agents/critic.md)), generalized from pstack's comment-review persona, Comment Sicko, reviews a diff through one lens: comments by default, or correctness, security, simplicity, tests or user impact. Codex gives the same brief to an independent reviewer.
 
-keel has 62 skills: 55 of pstack's 58 (its 24 principles are among them), 5 planning skills adapted from Matt Pocock's, and this fork's `help` and `qmd`. It keeps all 22 of pstack's playbooks and adds 3 of its own for the [daily cycle](./docs/guide/11-daily-cycle.md). [Differences from pstack](#differences-from-pstack) lists what changed.
+keel has 64 skills: 57 of pstack's 60 (its 24 principles are among them), 5 planning skills adapted from Matt Pocock's, and this fork's `help` and `qmd`. It keeps all 22 of pstack's playbooks and adds 3 of its own for the [daily cycle](./docs/guide/11-daily-cycle.md). [Differences from pstack](#differences-from-pstack) lists what changed.
 
 ## install
 
@@ -131,9 +131,9 @@ morning.
 | [pause safely](./skills/lead/playbooks/pause-safely.md) | suspend in-flight work cleanly so it can be resumed later. |
 | [multi-phase plan](./skills/lead/playbooks/multi-phase-plan.md) | work that spans phases or stacked PRs. |
 | [worktree cleanup](./skills/lead/playbooks/worktree-cleanup.md) | reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated. |
-| [evening session](./skills/lead/playbooks/evening-session.md) | the 7 pm session with you: qa the day's verified prs and land them, show `needs-alex` tickets and discovered work, pick the next objective, grill it, and start the night run. |
-| [night plan](./skills/lead/playbooks/night-plan.md) | an unattended overnight run: research, prototype, write the spec, draft day-sized tickets, and end with a one-screen brief. creates no tickets. |
-| [day build](./skills/lead/playbooks/day-build.md) | after your morning go: create the tickets, build each in its own worktree, review the day's prs in one pass, and leave verified prs for the evening. never merges. |
+| [evening session](./skills/lead/playbooks/evening-session.md) | the session with you, at any hour: qa the verified prs and land them, show tickets handed back to you and discovered work, pick the next objective, grill it, set the build deadline, and start the night run. |
+| [night plan](./skills/lead/playbooks/night-plan.md) | an unattended run, overnight or at any other hours: research, prototype, write the spec, draft a ticket plan sized to the build window, and end with a one-screen brief. creates no tickets. |
+| [day build](./skills/lead/playbooks/day-build.md) | after your go: create the tickets, build each in its own worktree until the build deadline, review the prs in one pass, and leave verified prs for the next evening session. never merges. |
 | [opening a pr](./skills/lead/playbooks/opening-a-pr.md) | open a ready pr from small ordered commits with a conventional commits title and a briefing-style body. invoked at the end of every other playbook. |
 
 </details>
@@ -171,6 +171,7 @@ the full rules and playbooks live in [`skills/lead/SKILL.md`](./skills/lead/SKIL
 | [`/keel:in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. runs only when you type `/keel:in-your-own-words`. |
 | [`/keel:help`](./skills/help/SKILL.md) | you're new to keel, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. also loads on its own when you ask how to use keel. |
 | [`/keel:sharpen`](./skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `/keel:sharpen`. |
+| [`/keel:reframe`](./skills/reframe/SKILL.md) | you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `/keel:reframe`. |
 | [`/keel:how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
 | [`/keel:why`](./skills/why/SKILL.md) | you want to know why something was built this way. answers from the record, not the code: the commits and pr discussions that introduced it and each later change, and other sources when that trail is thin. cites what the authors wrote, marks its own inferences, and says what the record does not answer. |
 | [`/keel:recall`](./skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
@@ -186,16 +187,17 @@ the full rules and playbooks live in [`skills/lead/SKILL.md`](./skills/lead/SKIL
 | [`/keel:qmd`](./skills/qmd/SKILL.md) | you want agents in every profile and project to search your markdown notes, vaults, and auto-memory. sets up one global [qmd](https://github.com/tobi/qmd) index, then wires the active profile with the qmd mcp server, an edit hook, a scheduled refresh, and search guidance in `CLAUDE.md`. opt-in and claude code only. nothing changes until you run it. |
 | [`/keel:reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 | [`/keel:correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
+| [`/keel:no-prose`](./skills/no-prose/SKILL.md) | you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
 | [`/keel:teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
 | [`/keel:tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
 | [`/keel:benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
 | [`/keel:no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns critic with the comments lens, carries out accepted kills, fixes accepted findings, offers encodings for claimed constraints. |
 | [`/keel:typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
-| [`/keel:to-spec`](./skills/to-spec/SKILL.md) | you have a Feature or Initiative objective and want its one-page spec (outcome, out of scope, pass predicates that fail on trunk, verification surface) as a Linear document. doesn't interview you. |
-| [`/keel:to-tickets`](./skills/to-tickets/SKILL.md) | you want an objective or spec broken into day-sized Linear tickets, one pr each, ordered by blocked-by links. draft mode writes nothing. create mode waits for your "Go". |
+| [`/keel:to-spec`](./skills/to-spec/SKILL.md) | you have a Feature or Initiative objective and want its one-page spec (outcome, out of scope, pass predicates that fail on trunk, verification surface) as a document in the project's document home. doesn't interview you. |
+| [`/keel:to-tickets`](./skills/to-tickets/SKILL.md) | you want an objective or spec broken into tickets in the project's tracker, one pr each, ordered by blocked-by links, with the whole plan sized to the build window. draft mode writes nothing. create mode waits for your "Go". |
 | [`/keel:grilling`](./skills/grilling/SKILL.md) | you want your plan or decision stress-tested. asks you rounds of numbered questions, each with a recommended answer you can accept with "yes". asks only product and preference questions and sends facts to subagents. adapted from Matt Pocock's skill. |
-| [`/keel:domain-modeling`](./skills/domain-modeling/SKILL.md) | you're sharpening the project's terms or recording a hard-to-reverse decision. reads arcflux-memory first, then writes the term or decision there as an agent note. no glossary or adr files. adapted from Matt Pocock's skill. |
-| [`/keel:wayfinder`](./skills/wayfinder/SKILL.md) | an initiative is too big for one session and the route is unclear. charts the open decisions in one linear document, each marked grilling, research or prototype, resolves one per session, then hands the cleared chart to `to-spec`. plans and never builds. adapted from Matt Pocock's skill. |
+| [`/keel:domain-modeling`](./skills/domain-modeling/SKILL.md) | you're sharpening the project's terms or recording a hard-to-reverse decision. reads the project's decision store first, then writes the term or decision there as an agent note. creates glossary or adr files only when the bindings name files in the repo as the decision store. adapted from Matt Pocock's skill. |
+| [`/keel:wayfinder`](./skills/wayfinder/SKILL.md) | an initiative is too big for one session and the route is unclear. charts the open decisions in one document, each marked grilling, research or prototype, resolves one per session, then hands the cleared chart to `to-spec`. plans and never builds. adapted from Matt Pocock's skill. |
 | [`/keel:figure-it-out`](./skills/figure-it-out/SKILL.md) | no bundled playbook fits. designs a rigorous, auditable playbook for the task. |
 | [`/keel:show-me-your-work`](./skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |
 | [`/keel:create-verification-skill`](./skills/create-verification-skill/SKILL.md) | your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform. |
@@ -247,6 +249,7 @@ unslop:            can we unslop and tighten the new changes?
 reflect:           /keel:reflect that took too long. capture what we learned so the next run doesn't
                    repeat it.
 correct:           /keel:correct
+no-prose:          /keel:no-prose
 show-me-your-work: /keel:show-me-your-work keep a decision trail i can review when i'm back.
 automate-me:       /keel:automate-me
 help:              /keel:help which skill should i use to review this branch?
@@ -312,7 +315,7 @@ keel changes how pstack runs, not what it teaches.
 
 ## the daily cycle
 
-pstack leaves out planning skills on purpose. keel adds five, adapted from Matt Pocock's, and runs them as a daily cycle. you grill the next objective at 7 pm, agents plan overnight and draft a one-screen brief, you say "go" in the morning, and agents build and verify tickets by day. nothing merges without you. [the daily cycle](./docs/guide/11-daily-cycle.md) explains it. claude code's plan mode still works alongside it, and the cycle is optional.
+pstack leaves out planning skills on purpose. keel adds five, adapted from Matt Pocock's, and runs them as a daily cycle. you grill the next objective in one session, agents plan and draft a one-screen brief, you say "go", and agents build and verify tickets until the deadline you set. the usual rhythm is an evening session, a night of planning and a day of building, and you choose the hours. nothing merges without you. keel names no tracker, decision store or person: each project binds its own in `.claude/keel-bindings.md`. [the daily cycle](./docs/guide/11-daily-cycle.md) explains it. claude code's plan mode still works alongside it, and the cycle is optional.
 
 ## make it yours
 
@@ -328,7 +331,7 @@ pstack's Cursor model rule file does not carry over. Run `/keel:setup` once in C
 
 ## credits and license
 
-- **pstack** by Lauren Tan ([poteto](https://x.com/poteto)), from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) at commit `7a58391` (pstack 0.15.46), MIT. keel's skills, playbooks, principles, references, scripts, guide and both agents are adapted from it.
+- **pstack** by Lauren Tan ([poteto](https://x.com/poteto)), from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) at commit `eae858f` (pstack 0.15.51), MIT. keel's skills, playbooks, principles, references, scripts, guide and both agents are adapted from it.
 - **Git guardrails** by Matt Pocock, from [mattpocock/skills](https://github.com/mattpocock/skills), MIT. `hooks/git-guard.py` is adapted from it.
 - **keel's changes** by [alexnthnz](https://github.com/alexnthnz), MIT.
 

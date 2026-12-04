@@ -73,6 +73,7 @@ The default answer is the lead, which runs most of the others when its steps nee
 | Hear the last reply again in plain words | [`/keel:bro`](../bro/SKILL.md) |
 | Have the agent play back their goal and the problem before it starts | [`/keel:in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Make a prompt deeper, not bigger, before sending it | [`/keel:sharpen`](../sharpen/SKILL.md) |
+| Learn the expert words for what they're building, then rewrite the description with them | [`/keel:reframe`](../reframe/SKILL.md) |
 | Give agents a scripted way to drive the app and prove behavior | [`/keel:create-verification-skill`](../create-verification-skill/SKILL.md) |
 | Bring a verification skill and its feature map back in line with the app | [`/keel:maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | Prove a property tests can't reach, such as a race, retry, state machine, or parser | [`/keel:create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
@@ -80,8 +81,8 @@ The default answer is the lead, which runs most of the others when its steps nee
 | Vet a performance number before reporting or acting on it | [`/keel:benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Stress-test a plan, decision, or idea by being grilled on it | [`/keel:grilling`](../grilling/SKILL.md) |
 | Pin down a project's terms, or record a design decision | [`/keel:domain-modeling`](../domain-modeling/SKILL.md) |
-| Write the one-page spec for a Feature or Initiative and attach it in Linear | [`/keel:to-spec`](../to-spec/SKILL.md) |
-| Break a spec into day-sized, one-PR Linear tickets | [`/keel:to-tickets`](../to-tickets/SKILL.md) |
+| Write the one-page spec for a Feature or Initiative in the project's document home | [`/keel:to-spec`](../to-spec/SKILL.md) |
+| Break a spec into day-sized, one-PR tickets in the project's tracker | [`/keel:to-tickets`](../to-tickets/SKILL.md) |
 | Plan an Initiative too big for one session as a chart of open decisions | [`/keel:wayfinder`](../wayfinder/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/keel:figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/keel:show-me-your-work`](../show-me-your-work/SKILL.md) |
@@ -90,6 +91,7 @@ The default answer is the lead, which runs most of the others when its steps nee
 | Turn their own working habits into a personal mode skill | [`/keel:automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/keel:reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/keel:correct`](../correct/SKILL.md) |
+| Cut agent-facing docs, rules, and skills down to what checks can't enforce | [`/keel:no-prose`](../no-prose/SKILL.md) |
 | Find their way around keel | `/keel:help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
@@ -102,7 +104,7 @@ Close calls:
 - `/keel:interrogate` reviews the diff. `/keel:blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/keel:ketchup` catches up on this chat since the last message. `/keel:recall` rebuilds context across recent chats. Resuming one specific chat or branch is the Session pickup playbook. `/keel:ketchup-video` is the same catch-up shown as a video, with the calls waiting on them as text under it.
 - `/keel:figure-it-out` designs one rigorous run. The Orchestrate playbook runs a program that spans days and many PRs. The Autonomous run playbook drives one task to a finish condition.
-- `/keel:correct` mines history for repeated mistakes and fixes each at the highest level that works.
+- `/keel:correct` mines history for repeated mistakes and fixes each at the highest level that works. `/keel:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Not in keel:
 
