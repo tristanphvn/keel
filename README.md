@@ -308,7 +308,7 @@ keel changes how pstack runs, not what it teaches.
 - **Models.** Claude Code has no grok or Gemini. Review panels use Opus, Fable and Sonnet, with Sonnet in the seat that holds Gemini upstream, and `interrogate` adds a Codex lane. Swarm workers and trivial edits default to `opus` at `high`, as pstack's own Claude Code notes map them. Subagent effort uses the Agent tool's `effort` parameter instead of model-slug suffixes, and pstack's fast mode does not carry over.
 - **Shape.** The lead is a skill loaded by the main session, because running a session as an agent replaces Claude Code's own instructions. critic is read-only, ponytail keeps memory, and keel adds the git guard, the lead reminder and the lead gate.
 - **Removed.** The benny Slack automation pack, the `make-bot-ui` and `poteto-help` skills, Cursor's plugin manifest and the root Agent Plugins manifest, and pstack's logo and illustrations. They are Cursor-only or pstack's own branding. pstack's `docs/harness/` notes on running its Cursor names inside Claude Code are removed too, because keel translates its own text.
-- **Not yet ported.** pstack's `statechart` skill, which draws TLA+ models as charts. It needs a TLA+ toolchain and pays off only once a project uses formal verification, so [UPSTREAM.md](./UPSTREAM.md) defers it.
+- **Not yet ported.** pstack's `statechart` skill, which draws TLA+ models and Lean 4 proofs as charts. It needs a TLA+ toolchain, and Lean 4 for proofs, and pays off only once a project uses formal verification, so [UPSTREAM.md](./UPSTREAM.md) defers it.
 - **This fork.** [tristanphvn/keel](https://github.com/tristanphvn/keel) tracks [alexnthnz/keel](https://github.com/alexnthnz/keel) and adds two opt-in skills: [`/keel:help`](./skills/help/SKILL.md), rewritten for keel from pstack's `poteto-help`, and [`/keel:qmd`](./skills/qmd/SKILL.md), which has no pstack counterpart. It also keeps [`/keel:ketchup-video`](./skills/ketchup-video/SKILL.md), which alexnthnz/keel leaves out, and adds the lead gate hook (`hooks/lead-gate.py`), which is on by default and turns off with `KEEL_LEAD_GATE=off`.
 
 [`UPSTREAM.md`](./UPSTREAM.md) has the full translation and rename tables and how to pull future pstack changes.
@@ -331,7 +331,7 @@ pstack's Cursor model rule file does not carry over. Run `/keel:setup` once in C
 
 ## credits and license
 
-- **pstack** by Lauren Tan ([poteto](https://x.com/poteto)), from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) at commit `eae858f` (pstack 0.15.51), MIT. keel's skills, playbooks, principles, references, scripts, guide and both agents are adapted from it.
+- **pstack** by Lauren Tan ([poteto](https://x.com/poteto)), from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) at commit `8b41f68` (pstack 0.15.51), MIT. keel's skills, playbooks, principles, references, scripts, guide and both agents are adapted from it.
 - **Git guardrails** by Matt Pocock, from [mattpocock/skills](https://github.com/mattpocock/skills), MIT. `hooks/git-guard.py` is adapted from it.
 - **keel's changes** by [alexnthnz](https://github.com/alexnthnz), MIT.
 
