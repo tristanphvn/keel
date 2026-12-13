@@ -7,7 +7,7 @@ cited as references are listed after them.
 ## pstack
 
 - **Author:** Lauren Tan ([poteto](https://x.com/poteto))
-- **Source:** <https://github.com/cursor/plugins/tree/main/pstack>, pstack 0.15.51 at commit `eae858f`
+- **Source:** <https://github.com/cursor/plugins/tree/main/pstack>, pstack 0.15.51 at commit `8b41f68`
 - **Used for:** the skills, playbooks, principles, references, scripts and guide that keel adapts, and the two
   agents keel renames to `ponytail` and `critic`. keel's changes are described in [`UPSTREAM.md`](./UPSTREAM.md).
   pstack itself adapted some material from the projects below.
@@ -71,7 +71,7 @@ SOFTWARE.
 ## Planning skills (mattpocock/skills)
 
 - **Author:** Matt Pocock
-- **Source:** <https://github.com/mattpocock/skills> at commit `6f7f783`, the `grilling`, `domain-modeling`, `wayfinder`, `to-spec` and `to-tickets` skills and the agent brief in `triage`
+- **Source:** <https://github.com/mattpocock/skills> at commit `de544d8`, the `grilling`, `domain-modeling`, `wayfinder`, `to-spec` and `to-tickets` skills and the agent brief in `triage`
 - **Used for:** [`skills/grilling/SKILL.md`](./skills/grilling/SKILL.md), [`skills/domain-modeling/SKILL.md`](./skills/domain-modeling/SKILL.md),
   [`skills/wayfinder/SKILL.md`](./skills/wayfinder/SKILL.md), [`skills/to-spec/SKILL.md`](./skills/to-spec/SKILL.md) and
   [`skills/to-tickets/SKILL.md`](./skills/to-tickets/SKILL.md). `grilling` keeps the upstream text and adds one marked edit.

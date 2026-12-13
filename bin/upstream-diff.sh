@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-base="${BASE:-eae858f3b0c8f6feb1cc2b37095d13133261fc58}"
+base="${BASE:-8b41f6814e682e6c9614ab8537724a0dc72bdc3a}"
 removed=(.cursor-plugin assets docs/guide/images docs/harness automations/benny skills/make-bot-ui skills/poteto-help skills/statechart plugin.json)
 apply=
 if [ "${1:-}" = --apply ]; then
